@@ -280,10 +280,10 @@ def article_page(a, post, n, related=()):
     if pic:
         li = (a.get("linkedin_url") or "").strip()
         if li.startswith("https://www.linkedin.com/"):
-            cap = ('<p class="article-visual-cap">As published on '
+            cap = ('<p class="article-visual-cap">As seen on '
                    f'<a href="{e(li)}" rel="noopener">LinkedIn</a></p>')
         else:
-            cap = ('<p class="article-visual-cap">Follow us on '
+            cap = ('<p class="article-visual-cap">As seen on '
                    '<a href="https://www.linkedin.com/company/hospitality-signals" rel="noopener">LinkedIn</a></p>')
         cap = cap if tall else ""
         side = f"""<aside class="article-visual">
