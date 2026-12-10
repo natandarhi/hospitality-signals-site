@@ -7,8 +7,14 @@
   "photo_asset": "2026-11-30-lionel-messi-hotel-tredos-photo",
   "photo_credit": "Hotel de Tredós © Javi",
   "sources": [
-    {"name": "Majorca Daily Bulletin, 28 Nov 2026", "url": "https://www.majorcadailybulletin.com/holiday/hotels/2026/11/28/147823/messi-acquires-four-star-hotel-from-mallorcan-hotel-group-melia.html"},
-    {"name": "Billionaires.Africa, 27 Nov 2026", "url": "https://www.billionaires.africa/2026/11/27/football-star-lionel-messi-buys-39-room-ski-hotel-in-spains-pyrenees/"}
+    {
+      "name": "Majorca Daily Bulletin, 28 Nov 2026",
+      "url": "https://www.majorcadailybulletin.com/holiday/hotels/2026/11/28/147823/messi-acquires-four-star-hotel-from-mallorcan-hotel-group-melia.html"
+    },
+    {
+      "name": "Billionaires.Africa, 27 Nov 2026",
+      "url": "https://www.billionaires.africa/2026/11/27/football-star-lionel-messi-buys-39-room-ski-hotel-in-spains-pyrenees/"
+    }
   ],
   "status": "ready",
   "summary": "Lionel Messi's property company buys Hotel de Tredós, a 39-room four-star in the Val d'Aran, from Meliá, which stays on as operator.",
@@ -19,5 +25,6 @@
   },
   "visuals_status": "done",
   "week": "2026-11-30",
-  "why": "The world's most famous footballer keeps building a hotel portfolio, run by Meliá."
+  "why": "The world's most famous footballer keeps building a hotel portfolio, run by Meliá.",
+  "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:activity:7533081207538950144/"
 }

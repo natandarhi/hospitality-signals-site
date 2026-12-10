@@ -7,9 +7,18 @@
   "photo_asset": "2026-11-28-casa-dels-artistes-barcelona-photo",
   "photo_credit": "© Marriott International",
   "sources": [
-    {"name": "Hospitality Net (Marriott announcement), 26 Nov 2026", "url": "https://www.hospitalitynet.org/announcement/41015498/casa-dels-artistes-brings-a-new-expression-of-luxury-to-barcelona-opening-in-june-2027"},
-    {"name": "La Revue des Hôtels, 26 Nov 2026", "url": "https://larevuedeshotels.com/en/casa-dels-artistes-hotel-arts-barcelona-2027"},
-    {"name": "Hospitality Interiors, 27 Nov 2026", "url": "https://www.hospitality-interiors.net/news/casa-dels-artistes-open-barcelona-june-2027/"}
+    {
+      "name": "Hospitality Net (Marriott announcement), 26 Nov 2026",
+      "url": "https://www.hospitalitynet.org/announcement/41015498/casa-dels-artistes-brings-a-new-expression-of-luxury-to-barcelona-opening-in-june-2027"
+    },
+    {
+      "name": "La Revue des Hôtels, 26 Nov 2026",
+      "url": "https://larevuedeshotels.com/en/casa-dels-artistes-hotel-arts-barcelona-2027"
+    },
+    {
+      "name": "Hospitality Interiors, 27 Nov 2026",
+      "url": "https://www.hospitality-interiors.net/news/casa-dels-artistes-open-barcelona-june-2027/"
+    }
   ],
   "status": "ready",
   "summary": "Marriott unveils Casa dels Artistes, a 60-suite hotel designed by Ken Fulk in the upper floors of Hotel Arts Barcelona, opening in June 2027.",
@@ -20,5 +29,6 @@
   },
   "visuals_status": "done",
   "week": "2026-11-23",
-  "why": "A design-led hotel within a hotel on Barcelona's seafront, by Ken Fulk."
+  "why": "A design-led hotel within a hotel on Barcelona's seafront, by Ken Fulk.",
+  "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:activity:7532801802841473024/"
 }

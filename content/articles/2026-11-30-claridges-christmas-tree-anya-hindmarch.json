@@ -7,8 +7,14 @@
   "photo_asset": "2026-11-30-claridges-christmas-tree-anya-hindmarch-photo",
   "photo_credit": "© Claridge's",
   "sources": [
-    {"name": "Time Out London, 25 Nov 2026", "url": "https://www.timeout.com/london/news/claridges-christmas-tree-2026-anya-hindmarch-110426"},
-    {"name": "FACT Magazine, 6 Nov 2026", "url": "https://www.factmagazines.com/london/dame-anya-hindmarch-to-design-the-christmas-tree-at-claridges"}
+    {
+      "name": "Time Out London, 25 Nov 2026",
+      "url": "https://www.timeout.com/london/news/claridges-christmas-tree-2026-anya-hindmarch-110426"
+    },
+    {
+      "name": "FACT Magazine, 6 Nov 2026",
+      "url": "https://www.factmagazines.com/london/dame-anya-hindmarch-to-design-the-christmas-tree-at-claridges"
+    }
   ],
   "status": "ready",
   "summary": "Dame Anya Hindmarch has designed Claridge's 2026 Christmas tree, a treehouse in the branches, the hotel's 16th designer tree.",
@@ -19,5 +25,6 @@
   },
   "visuals_status": "done",
   "week": "2026-11-30",
-  "why": "London's most famous hotel tree, signed by a British fashion name."
+  "why": "London's most famous hotel tree, signed by a British fashion name.",
+  "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:activity:7533164193542242305/"
 }

@@ -7,7 +7,10 @@
   "photo_asset": "2026-11-30-lalique-pascal-cagni-c4-industries-photo",
   "photo_credit": "",
   "sources": [
-    {"name": "The Hospitality Tribune, 28 Nov 2026", "url": "https://thehospitalitytribune.com/lalique-c4-industries-pascal-cagni-exclusive-talks/"}
+    {
+      "name": "The Hospitality Tribune, 28 Nov 2026",
+      "url": "https://thehospitalitytribune.com/lalique-c4-industries-pascal-cagni-exclusive-talks/"
+    }
   ],
   "status": "ready",
   "summary": "Lalique Group is in exclusive talks to sell Lalique SA, including Château Hochberg, to Pascal Cagni's C4 Industries.",
@@ -18,5 +21,6 @@
   },
   "visuals_status": "done",
   "week": "2026-11-30",
-  "why": "A tech leader buys one of France's best-known crystal houses."
+  "why": "A tech leader buys one of France's best-known crystal houses.",
+  "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:activity:7533213416753397760/"
 }
