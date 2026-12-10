@@ -278,8 +278,14 @@ def article_page(a, post, n, related=()):
     pic = tall or photo
     side = ""
     if pic:
-        cap = ('<p class="article-visual-cap">As published on '
-               '<a href="https://www.linkedin.com/company/hospitality-signals" rel="noopener">LinkedIn</a></p>') if tall else ""
+        li = (a.get("linkedin_url") or "").strip()
+        if li.startswith("https://www.linkedin.com/"):
+            cap = ('<p class="article-visual-cap">As published on '
+                   f'<a href="{e(li)}" rel="noopener">LinkedIn</a></p>')
+        else:
+            cap = ('<p class="article-visual-cap">Follow us on '
+                   '<a href="https://www.linkedin.com/company/hospitality-signals" rel="noopener">LinkedIn</a></p>')
+        cap = cap if tall else ""
         side = f"""<aside class="article-visual">
         <img src="{pic}" alt="{e(a.get("title"))}" decoding="async">
         {cap}
