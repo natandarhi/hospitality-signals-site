@@ -459,7 +459,7 @@ ABOUT = '''<p>The changes that shape luxury hospitality rarely make headlines at
 <h2>A note from the founder</h2>
 <figure class="founder"><img src="/images/founder-natan-darhi-v2.jpg" alt="Natan Darhi, founder of Hospitality Signals" width="636" height="1160" loading="lazy"><figcaption>Natan Darhi, founder</figcaption></figure>
 <p>I started my career in finance. Hospitality found me later.</p>
-<p>When I founded Répondia, software that helps luxury hotels and restaurants make sure no guest call goes unanswered, I spent my days in dining rooms, front offices and back offices. I met general managers, maîtres d'hôtel, revenue teams and owners. And I fell for this industry: its people, its craft, and how fast it is changing.</p>
+<p>When I founded Répondia, software that helps luxury hotels and restaurants make sure no guest call goes unanswered, I spent my days in dining rooms, front offices and back offices. I met general managers, maîtres d'hôtel, revenue teams and owners. And I fell for this industry: its people, its craft and how fast it is changing.</p>
 <p>So I started Hospitality Signals.</p>
 <p>The idea is simple. The best way to stay up to date, to meet the people who shape the market and to understand it is to be inside it. Every week, I share the signals I follow across Paris, the Riviera, the Alps, Monaco, Switzerland, Saint-Barth, London, Dubai and Asia.</p>
 <p>Hospitality Signals is run independently of Répondia: nothing here is sponsored, and nothing is written to sell software. If you work in luxury hospitality, I would love to hear from you. <a href="/contact/">Write to me</a>.</p>
