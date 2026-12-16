@@ -7,7 +7,9 @@ so Netlify can run it as the build command: python3 build.py
 import html
 import json
 import os
+import re
 import shutil
+from urllib.parse import urlparse, parse_qs
 from datetime import date, datetime, timezone
 from email.utils import format_datetime
 
@@ -79,6 +81,33 @@ def image_for(a, kind):
     return None
 
 
+def video_embed(a):
+    """Embed URL for an article's hosted video (YouTube, incl. Shorts, or Vimeo), else None.
+    Videos are never stored in the repo: GitHub refuses files over 100 MB and Netlify bills bandwidth."""
+    u = (a.get("video_url") or "").strip()
+    if not u.startswith("https://"):
+        return None
+    p = urlparse(u)
+    host = p.netloc.lower().removeprefix("www.").removeprefix("m.")
+    parts = [x for x in p.path.split("/") if x]
+    vid = None
+    if host == "youtu.be" and parts:
+        vid = parts[0]
+    elif host in ("youtube.com", "youtube-nocookie.com"):
+        if parts[:1] in (["shorts"], ["embed"], ["live"]) and len(parts) > 1:
+            vid = parts[1]
+        else:
+            vid = (parse_qs(p.query).get("v") or [None])[0]
+    if vid and re.fullmatch(r"[\w-]{6,20}", vid):
+        return f"https://www.youtube-nocookie.com/embed/{vid}?rel=0&modestbranding=1&playsinline=1"
+    if host == "vimeo.com" and parts and parts[0].isdigit():
+        h = parts[1] if len(parts) > 1 and re.fullmatch(r"[0-9a-f]+", parts[1]) else (parse_qs(p.query).get("h") or [""])[0]
+        return f"https://player.vimeo.com/video/{parts[0]}?dnt=1&title=0&byline=0&portrait=0" + (f"&h={h}" if h else "")
+    if host == "player.vimeo.com" and len(parts) > 1 and parts[1].isdigit():
+        return u
+    return None
+
+
 def load():
     arts = []
     d = os.path.join(CONTENT, "articles")
@@ -89,7 +118,7 @@ def load():
         if a.get("status") not in PUBLIC_STATUS:
             continue
         # no article before its date, and none without a photo (credit line shown only when confirmed)
-        if (a.get("date_iso") or "") > date.today().isoformat() or not image_for(a, "photo"):
+        if (a.get("date_iso") or "") > date.today().isoformat() or not (image_for(a, "photo") or video_embed(a)):
             continue
         a["id"] = f[:-5]
         a["fmt"] = fmt_of(a)
@@ -119,7 +148,8 @@ def nav(current=None):
     links = "".join(
         f'<a href="/{k}/"{cur if k == current else ""}>{FORMATS[k]["name"]}</a>' for k in ORDER)
     about = '<a href="/about/" aria-current="page">About</a>' if current == "about" else '<a href="/about/">About</a>'
-    return f'<nav class="nav" aria-label="Formats">\n    {links}\n    {about}\n  </nav>'
+    search = f'<a class="nav-search" href="/search/"{cur if current == "search" else ""}>Search</a>'
+    return f'<nav class="nav" aria-label="Formats">\n    {links}\n    {about}\n    {search}\n  </nav>'
 
 
 def minibar(current=None):
@@ -289,6 +319,12 @@ def article_page(a, post, n, related=()):
         side = f"""<aside class="article-visual">
         <img src="{pic}" alt="{e(a.get("title"))}" decoding="async">
         {cap}
+      </aside>"""
+    video = video_embed(a)
+    if video:
+        side = f"""<aside class="article-visual">
+        <div class="video-vertical"><iframe src="{e(video)}" title="{e(a.get("title"))}" loading="lazy"
+          allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
       </aside>"""
     more = ""
     if related:
@@ -541,6 +577,36 @@ def contact_page():
                        desc="Contact Hospitality Signals: news, appointments, corrections and interview requests.")
 
 
+def search_page():
+    body = f'''{minibar("search")}
+<main>
+  <section class="search wrap" data-search>
+    <h1 class="page-title">Search</h1>
+    <form class="search-form" role="search" action="/search/" method="get">
+      <label class="sr" for="q">Search the signals</label>
+      <input id="q" name="q" type="search" placeholder="A hotel, a person, a group, a city" autocomplete="off" autofocus>
+      <button type="submit">Search</button>
+    </form>
+    <p class="search-status muted" aria-live="polite"></p>
+    <ol class="search-results"></ol>
+    <noscript><p class="muted">Search needs JavaScript. Browse the formats above instead.</p></noscript>
+  </section>
+</main>
+{FOOTER}'''
+    return page("Search", "Search every Hospitality Signals article: hotels, people, groups and cities.", body, "/search/")
+
+
+def search_index(arts, posts):
+    def text(a):
+        t = a.get("body_long") or (posts.get(a["id"]) or {}).get("post_text") or ""
+        return re.sub(r"\s+", " ", re.sub(r"[#>@]", " ", t)).strip()
+    return json.dumps([{
+        "t": a.get("title") or "", "s": a.get("summary") or "", "b": text(a),
+        "u": a["url"], "f": FORMATS[a["fmt"]]["name"], "d": long_date(a.get("date_iso")),
+        "i": image_for(a, "photo") or "",
+    } for a in arts], ensure_ascii=False, separators=(",", ":"))
+
+
 def feed(arts):
     now = format_datetime(datetime.now(timezone.utc))
     items = []
@@ -595,7 +661,10 @@ def main():
     write("/thanks/", simple_page("Thank you", '<p>You are on the list. The next signal will reach you by email.</p><p><a href="/">Back to the front page</a></p>', "/thanks/", newsletter=False))
     write("/404.html", simple_page("Page not found", '<p>This page does not exist, or it has moved.</p><p><a href="/">Back to the front page</a></p>', "/404.html", newsletter=False))
     write("/contact/", contact_page())
-    urls = ["/", "/about/", "/contact/"] + [f"/{k}/" for k in ORDER] + [a["url"] for a in arts]
+    write("/search/", search_page())
+    with open(os.path.join(OUT, "search-index.json"), "w", encoding="utf-8") as f:
+        f.write(search_index(arts, posts))
+    urls = ["/", "/about/", "/contact/", "/search/"] + [f"/{k}/" for k in ORDER] + [a["url"] for a in arts]
     write("/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
           + "".join(f"<url><loc>{SITE}{u}</loc></url>" for u in urls) + "</urlset>\n")
     write("/robots.txt", f"User-agent: *\nAllow: /\nDisallow: /email/\nSitemap: {SITE}/sitemap.xml\n")

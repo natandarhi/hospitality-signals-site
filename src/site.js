@@ -144,3 +144,65 @@
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { measure(); frame(); });
   measure(); frame();
 })();
+
+
+// Search: client-side, over /search-index.json written at build time.
+(function () {
+  var box = document.querySelector('[data-search]');
+  if (!box) return;
+  var input = box.querySelector('input[name=q]');
+  var status = box.querySelector('.search-status');
+  var list = box.querySelector('.search-results');
+  var data = null;
+  var fold = function (s) { return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, "'"); };
+  var esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  function hl(text, words) {
+    var out = esc(text);
+    words.forEach(function (w) {
+      if (w.length < 2) return;
+      var src = fold(text), i = src.indexOf(w);
+      if (i < 0) return;
+      var raw = text.substr(i, w.length);
+      out = out.replace(esc(raw), '<mark>' + esc(raw) + '</mark>');
+    });
+    return out;
+  }
+  function run() {
+    var q = input.value.trim();
+    var words = fold(q).split(/\s+/).filter(Boolean);
+    if (!words.length) { list.innerHTML = ''; status.textContent = data ? data.length + ' articles. Type a hotel, a person, a group or a city.' : ''; return; }
+    var hits = [];
+    data.forEach(function (a) {
+      var t = fold(a.t), s = fold(a.s), b = fold(a.b), f = fold(a.f), score = 0;
+      for (var i = 0; i < words.length; i++) {
+        var w = words[i], sc = (t.indexOf(w) > -1 ? 10 : 0) + (s.indexOf(w) > -1 ? 4 : 0) + (f.indexOf(w) > -1 ? 2 : 0) + (b.indexOf(w) > -1 ? 1 : 0);
+        if (!sc) return;
+        score += sc;
+      }
+      hits.push({ a: a, score: score });
+    });
+    hits.sort(function (x, y) { return y.score - x.score; });
+    status.textContent = hits.length ? hits.length + (hits.length > 1 ? ' articles' : ' article') : 'No article matches “' + q + '”.';
+    list.innerHTML = hits.slice(0, 50).map(function (h) {
+      var a = h.a;
+      var img = a.i ? '<img src="' + esc(a.i) + '" alt="" loading="lazy" decoding="async">' : '<span class="noimg" aria-hidden="true"></span>';
+      return '<li><a href="' + esc(a.u) + '">' + img + '<span><span class="meta"><span class="meta-format">' + esc(a.f) + '</span><span>' + esc(a.d) + '</span></span>' +
+        '<span class="r-title">' + hl(a.t, words) + '</span><span class="r-sum">' + hl(a.s, words) + '</span></span></a></li>';
+    }).join('');
+  }
+  var timer;
+  input.addEventListener('input', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      run();
+      var u = new URL(location.href);
+      if (input.value.trim()) u.searchParams.set('q', input.value.trim()); else u.searchParams.delete('q');
+      history.replaceState(null, '', u);
+    }, 120);
+  });
+  box.querySelector('form').addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+  input.value = new URLSearchParams(location.search).get('q') || '';
+  status.textContent = 'Loading…';
+  fetch('/search-index.json').then(function (r) { return r.json(); }).then(function (d) { data = d; run(); })
+    .catch(function () { status.textContent = 'Search is unavailable right now.'; });
+})();
