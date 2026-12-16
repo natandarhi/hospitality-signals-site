@@ -402,7 +402,7 @@ def home_page(arts, by_fmt, posts):
     # the edition: the three most recent stories, newest first
     latest = arts[0].get("date_iso") if arts else ""
     issue = f"Updated {long_date(latest)}" if latest else ""
-    lead = arts[0] if arts else None
+    lead = next((a for a in arts if image_for(a, "photo")), arts[0] if arts else None)
     lines = []
     for a in arts[:3]:
         vt = a.get("visual_text") or {}
@@ -428,7 +428,7 @@ def home_page(arts, by_fmt, posts):
       </div>
     </a>"""
 
-    reel_items = arts[1:9]
+    reel_items = [a for a in arts if a is not lead][:8]
     reel = "".join(f"""<li class="reel-item">
         <a href="{a["url"]}">
           {tile(a, i)}
