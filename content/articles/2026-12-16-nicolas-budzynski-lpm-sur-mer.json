@@ -2,7 +2,7 @@
   "added_at": "2026-12-16",
   "date": "16 Dec 2026",
   "date_iso": "2026-12-16",
-  "status": "ready",
+  "status": "held",
   "week": "2026-12-14",
   "category": "Interview",
   "title": "Nicolas Budzynski on LPM sur Mer, the brand's first beach address in Dubai",
@@ -25,5 +25,6 @@
       "name": "Interview with Nicolas Budzynski, December 2026"
     }
   ],
-  "body_long": "LPM has taken its Riviera cooking to the beach. LPM sur Mer, at Jumeirah Beach Hotel in Dubai, is the group's first dedicated beachfront address, announced for the end of November 2026.\n\nNicolas Budzynski, CEO of LPM Restaurants & Bar, talks to Hospitality Signals about the opening in the video.\n\n## The address\n\nThe concept brings together an indoor restaurant, a terrace, a lounge and a beach. The plans also include private cabanas, a pétanque court, a drinks list made for the venue and a kids' club. The cooking follows the French Mediterranean recipe of the brand.\n\n## The man behind it\n\nNicolas Budzynski joined LPM in March 2019 and ran its global operations before becoming chief executive. Under his watch, the group has opened in Riyadh, Limassol and Doha and renovated its flagships in London and Dubai.\n\n## The signal\n\nWith a beach, LPM moves from the dinner table to the whole day."
+  "body_long": "LPM has taken its Riviera cooking to the beach. LPM sur Mer, at Jumeirah Beach Hotel in Dubai, is the group's first dedicated beachfront address, announced for the end of November 2026.\n\nNicolas Budzynski, CEO of LPM Restaurants & Bar, talks to Hospitality Signals about the opening in the video.\n\n## The address\n\nThe concept brings together an indoor restaurant, a terrace, a lounge and a beach. The plans also include private cabanas, a pétanque court, a drinks list made for the venue and a kids' club. The cooking follows the French Mediterranean recipe of the brand.\n\n## The man behind it\n\nNicolas Budzynski joined LPM in March 2019 and ran its global operations before becoming chief executive. Under his watch, the group has opened in Riyadh, Limassol and Doha and renovated its flagships in London and Dubai.\n\n## The signal\n\nWith a beach, LPM moves from the dinner table to the whole day.",
+  "skip_reason": "Held until the Monday release (teaser post first). Set status back to \"ready\" to publish with the same URL."
 }
